@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Payment {
+  id              String    @id @default(uuid())
+  orderId         String    @unique
+  userId          String?
+  userEmail       String?
+  userName        String?
+  movieTitle      String?
+  amount          Float
+  currency        String    @default("mxn")
+  status          String    @default("PENDING")
+  paymentMethod   String    @default("STRIPE")
+  stripeSessionId String?
+  stripePaymentId String?
+  receiptUrl      String?
+  paidAt          DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
